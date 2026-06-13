@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơ Sở Dữ Liệu Học Thuật | UniResearch</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#005088',
+                        secondary: '#11caa0',
+                        light: '#f8fafc',
+                        dark: '#1e293b'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        /* Modal animation */
+        .modal-enter { animation: fadeIn 0.3s ease-out; }
+        .modal-content-enter { animation: slideUp 0.3s ease-out; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center font-bold text-xl">U</div>
+                    <span class="font-bold text-xl tracking-tight text-primary">Uni<span class="text-secondary">Research</span></span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="text-slate-500 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Trang chủ</a>
+                    <a href="#" class="text-primary border-b-2 border-primary px-3 py-2 text-sm font-medium transition-colors">Cơ sở dữ liệu</a>
+                    <a href="#" class="text-slate-500 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Thư viện</a>
+                    <a href="#" class="text-slate-500 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Outline Builder</a>
+                    <a href="#" class="text-slate-500 hover:text-primary px-3 py-2 text-sm font-medium transition-colors">Cộng đồng</a>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button class="text-slate-500 hover:text-primary"><i class="fa-regular fa-bell text-xl"></i></button>
+                    <div class="w-8 h-8 rounded-full bg-slate-200 border border-slate-300 overflow-hidden cursor-pointer">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="bg-primary text-white py-12 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-secondary opacity-10 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4">Khám phá Kho Tri Thức Toàn Cầu</h1>
+            <p class="text-slate-200 max-w-2xl mx-auto mb-8 text-lg">Tìm hiểu ưu nhược điểm, đối tượng sử dụng và mẹo tra cứu của các nền tảng học thuật hàng đầu thế giới và Việt Nam.</p>
+            
+            <!-- Search Bar -->
+            <div class="max-w-2xl mx-auto relative">
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i class="fa-solid fa-search"></i>
+                    </span>
+                    <input type="text" id="searchInput" class="w-full py-4 pl-12 pr-4 rounded-full text-slate-800 focus:outline-none focus:ring-2 focus:ring-secondary shadow-lg text-lg" placeholder="Tìm nền tảng (VD: ScienceDirect, VJOL...)">
+                    <button class="absolute inset-y-0 right-2 my-2 px-6 bg-secondary text-white rounded-full font-medium hover:bg-emerald-500 transition-colors">Tìm kiếm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar: Filters -->
+        <aside class="w-full md:w-64 flex-shrink-0">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sticky top-24">
+                <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-100">Phân loại Nền tảng</h2>
+                <ul class="space-y-1" id="categoryList">
+                    <li>
+                        <button class="category-btn active w-full text-left px-3 py-2.5 rounded-lg flex justify-between items-center bg-blue-50 text-primary font-medium transition-colors" data-category="all">
+                            <span><i class="fa-solid fa-layer-group w-5 text-center mr-2"></i>Tất cả</span>
+                            <span class="bg-blue-100 text-primary text-xs py-0.5 px-2 rounded-full">5</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-btn w-full text-left px-3 py-2.5 rounded-lg flex justify-between items-center text-slate-600 hover:bg-slate-50 transition-colors" data-category="general">
+                            <span><i class="fa-solid fa-globe w-5 text-center mr-2"></i>Đa ngành & Mở</span>
+                            <span class="bg-slate-100 text-slate-500 text-xs py-0.5 px-2 rounded-full">1</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-btn w-full text-left px-3 py-2.5 rounded-lg flex justify-between items-center text-slate-600 hover:bg-slate-50 transition-colors" data-category="specialized">
+                            <span><i class="fa-solid fa-microscope w-5 text-center mr-2"></i>Chuyên sâu (NXB)</span>
+                            <span class="bg-slate-100 text-slate-500 text-xs py-0.5 px-2 rounded-full">2</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-btn w-full text-left px-3 py-2.5 rounded-lg flex justify-between items-center text-slate-600 hover:bg-slate-50 transition-colors" data-category="social">
+                            <span><i class="fa-solid fa-network-wired w-5 text-center mr-2"></i>Mạng Xã Hội NCKH</span>
+                            <span class="bg-slate-100 text-slate-500 text-xs py-0.5 px-2 rounded-full">1</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="category-btn w-full text-left px-3 py-2.5 rounded-lg flex justify-between items-center text-slate-600 hover:bg-slate-50 transition-colors" data-category="domestic">
+                            <span><i class="fa-solid fa-star text-yellow-400 w-5 text-center mr-2"></i>Trong nước (VN)</span>
+                            <span class="bg-slate-100 text-slate-500 text-xs py-0.5 px-2 rounded-full">1</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Grid -->
+        <main class="flex-1">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-slate-800" id="currentCategoryTitle">Tất cả Cơ sở dữ liệu</h2>
+                <div class="flex items-center text-sm text-slate-500">
+                    <span>Sắp xếp:</span>
+                    <select class="ml-2 bg-transparent border-none font-medium text-slate-700 focus:ring-0 cursor-pointer">
+                        <option>Phổ biến nhất</option>
+                        <option>Từ A-Z</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Database Cards Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6" id="databasesGrid">
+                <!-- Cards will be injected here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Background -->
+    <div id="dbModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" id="modalOverlay"></div>
+        
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+            <!-- Modal Panel -->
+            <div class="relative bg-white rounded-2xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:max-w-4xl w-full modal-content-enter flex flex-col max-h-[90vh]">
+                
+                <!-- Modal Header -->
+                <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center sticky top-0 z-10">
+                    <div class="flex items-center gap-4">
+                        <div id="modalIconBg" class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl text-white shadow-sm">
+                            <i id="modalIcon" class="fa-solid fa-book"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800" id="modalTitle">Tên Cơ Sở Dữ Liệu</h3>
+                            <p class="text-sm text-slate-500" id="modalCategory">Danh mục</p>
+                        </div>
+                    </div>
+                    <button id="closeModalBtn" class="text-slate-400 hover:text-slate-600 focus:outline-none p-2 rounded-full hover:bg-slate-200 transition-colors">
+                        <i class="fa-solid fa-times text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body (Scrollable) -->
+                <div class="px-6 py-6 overflow-y-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        
+                        <!-- Left Column: Overview & Tips -->
+                        <div class="md:col-span-2 space-y-6">
+                            <!-- Overview -->
+                            <div>
+                                <h4 class="text-lg font-bold text-primary mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-info text-secondary"></i> Tổng quan
+                                </h4>
+                                <p class="text-slate-600 leading-relaxed" id="modalOverview">Mô tả tổng quan về nền tảng này.</p>
+                            </div>
+
+                            <!-- Target Audience -->
+                            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                                <h4 class="text-md font-bold text-primary mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-users text-blue-500"></i> Đối tượng phù hợp nhất
+                                </h4>
+                                <p class="text-slate-700 text-sm" id="modalTarget">Ai nên sử dụng nền tảng này?</p>
+                            </div>
+
+                            <!-- Pro Tips -->
+                            <div>
+                                <h4 class="text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-lightbulb text-yellow-500"></i> Hướng dẫn & Mẹo tra cứu (Pro-tips)
+                                </h4>
+                                <ul class="space-y-3" id="modalTips">
+                                    <!-- Tips injected here -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Pros & Cons -->
+                        <div class="space-y-6">
+                            <!-- Pros -->
+                            <div class="bg-emerald-50 p-5 rounded-xl border border-emerald-100">
+                                <h4 class="text-emerald-700 font-bold mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-check"></i> Ưu điểm nổi bật
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-700" id="modalPros">
+                                    <!-- Pros injected here -->
+                                </ul>
+                            </div>
+
+                            <!-- Cons -->
+                            <div class="bg-rose-50 p-5 rounded-xl border border-rose-100">
+                                <h4 class="text-rose-700 font-bold mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-xmark"></i> Hạn chế
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-700" id="modalCons">
+                                    <!-- Cons injected here -->
+                                </ul>
+                            </div>
+                            
+                            <!-- Action Button -->
+                            <a href="#" id="modalLink" target="_blank" class="block w-full py-3 px-4 bg-primary hover:bg-blue-800 text-white text-center rounded-xl font-medium transition-colors shadow-md hover:shadow-lg">
+                                Truy cập Nền tảng <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data and Logic -->
+    <script>
+        // Database Data
+        const databases = [
+            {
+                id: 'scholar',
+                name: 'Google Scholar',
+                category: 'general',
+                categoryName: 'Đa ngành & Mở',
+                icon: 'fa-google',
+                color: 'bg-blue-500',
+                link: 'https://scholar.google.com',
+                shortDesc: 'Công cụ tìm kiếm tài liệu phổ quát nhất, kho dữ liệu khổng lồ đa ngành.',
+                overview: 'Google Scholar là một công cụ tìm kiếm miễn phí của Google, lập chỉ mục toàn văn hoặc siêu dữ liệu của các tài liệu học thuật ở nhiều định dạng và ngành học khác nhau. Nó thu thập dữ liệu từ các nhà xuất bản học thuật, kho lưu trữ trực tuyến, trường đại học và các trang web khác.',
+                target: 'Tất cả mọi người, đặc biệt cực kỳ hữu ích cho <strong>Người mới bắt đầu</strong> khi cần tìm kiếm tổng quan, xác định từ khóa (keywords) và xem độ phổ biến của một khái niệm.',
+                pros: [
+                    'Hoàn toàn miễn phí và dễ sử dụng như Google Search.',
+                    'Kho dữ liệu khổng lồ, bao quát hầu hết các ngành học.',
+                    'Tính năng theo dõi trích dẫn (Citations) rất tốt để đánh giá độ tin cậy của bài báo.',
+                    'Dễ dàng xuất trích dẫn sang EndNote, Zotero, Mendeley.'
+                ],
+                cons: [
+                    'Chất lượng tài liệu không đồng đều (lẫn lộn cả báo cáo chưa qua bình duyệt).',
+                    'Nhiều bài báo chỉ cho xem tóm tắt (Abstract), muốn xem full-text phải trả phí (nếu không có nguồn mở).',
+                    'Không có bộ lọc chuyên sâu theo chuyên ngành.'
+                ],
+                tips: [
+                    'Sử dụng ngoặc kép <code>"từ khóa"</code> để tìm chính xác cụm từ.',
+                    'Sử dụng toán tử <code>AND</code>, <code>OR</code> để kết hợp các từ khóa.',
+                    'Sử dụng <code>author:"Tên Tác Giả"</code> để tìm bài của tác giả cụ thể.',
+                    'Click vào liên kết <strong>[PDF]</strong> hoặc <strong>[HTML]</strong> ở cột bên phải để tải full-text miễn phí (nếu có).'
+                ]
+            },
+            {
+                id: 'sciencedirect',
+                name: 'ScienceDirect',
+                category: 'specialized',
+                categoryName: 'Chuyên sâu (NXB Elsevier)',
+                icon: 'fa-flask',
+                color: 'bg-orange-500',
+                link: 'https://www.sciencedirect.com/',
+                shortDesc: 'Nguồn tài liệu khoa học tự nhiên, kỹ thuật và y tế hàng đầu từ Elsevier.',
+                overview: 'ScienceDirect là cơ sở dữ liệu cốt lõi của nhà xuất bản Elsevier, cung cấp quyền truy cập vào một cơ sở dữ liệu thư mục lớn các ấn phẩm khoa học, y tế và kỹ thuật. Nền tảng này chứa hơn 18 triệu tài liệu từ hơn 4.000 tạp chí học thuật và 30.000 sách điện tử.',
+                target: 'Sinh viên năm cuối, Học viên cao học làm <strong>Nghiên cứu chuyên sâu</strong> trong lĩnh vực Khoa học tự nhiên, Kỹ thuật, Y Dược và Kinh tế định lượng. Rất cần thiết khi viết phần Literature Review.',
+                pros: [
+                    'Chất lượng bài báo cực kỳ cao, 100% qua bình duyệt (Peer-reviewed) khắt khe.',
+                    'Bộ lọc tìm kiếm (Advanced Search) rất mạnh mẽ và chi tiết.',
+                    'Cung cấp hình ảnh, bảng biểu và dữ liệu (data) chất lượng cao đính kèm bài báo.',
+                    'Giao diện đọc bài báo trực tuyến (HTML) rất thông minh, dễ dàng nhảy đến phần trích dẫn.'
+                ],
+                cons: [
+                    'Phần lớn tài liệu yêu cầu trả phí đắt đỏ hoặc phải có tài khoản cấp bởi Trường Đại học.',
+                    'Chủ yếu mạnh về các ngành khoa học tự nhiên, ít tài liệu về Khoa học xã hội & Nhân văn (so với các nguồn khác).'
+                ],
+                tips: [
+                    'Sử dụng <strong>Advanced Search</strong> để lọc theo năm xuất bản, loại bài báo (Research article vs Review article).',
+                    'Nếu trường đại học của bạn có mua bản quyền, hãy đăng nhập qua <em>Institutional Login</em> để tải PDF miễn phí.',
+                    'Nên đọc các bài <strong>Review Article</strong> trên ScienceDirect trước để nắm bắt bức tranh toàn cảnh về một chủ đề trước khi đọc các bài nghiên cứu cụ thể.'
+                ]
+            },
+            {
+                id: 'researchgate',
+                name: 'ResearchGate',
+                category: 'social',
+                categoryName: 'Mạng Xã Hội NCKH',
+                icon: 'fa-network-wired',
+                color: 'bg-emerald-500',
+                link: 'https://www.researchgate.net/',
+                shortDesc: 'Mạng xã hội học thuật lớn nhất để kết nối, chia sẻ tài liệu và xin bài báo.',
+                overview: 'ResearchGate là một trang mạng xã hội thương mại của châu Âu dành cho các nhà khoa học và nhà nghiên cứu chia sẻ bài báo, hỏi đáp và tìm cộng tác viên. Thường được ví như "Facebook của giới học thuật".',
+                target: 'Mọi nhà nghiên cứu. Đặc biệt hữu ích khi bạn <strong>không có tiền mua bài báo trả phí</strong> và muốn xin trực tiếp từ tác giả.',
+                pros: [
+                    'Có thể nhấn nút <strong>"Request full-text"</strong> để xin trực tiếp bản PDF từ tác giả (tỷ lệ thành công khá cao).',
+                    'Kết nối và theo dõi các chuyên gia đầu ngành trong lĩnh vực của bạn.',
+                    'Khu vực Q&A rất chất lượng, nơi bạn có thể đặt câu hỏi về phương pháp, phần mềm (như SPSS, AMOS) và được chuyên gia giải đáp.',
+                    'Miễn phí tham gia.'
+                ],
+                cons: [
+                    'Không phải là một cơ sở dữ liệu chính thống để trích dẫn trực tiếp (vì có cả tài liệu chưa xuất bản - preprints).',
+                    'Cần tạo tài khoản bằng email giáo dục (.edu, .edu.vn) để tối ưu tính năng.'
+                ],
+                tips: [
+                    'Hãy upload các bài báo hoặc đồ án tốt nghiệp của bạn lên đây để xây dựng hồ sơ học thuật.',
+                    'Khi xin tài liệu (Request full-text), hãy kèm theo một tin nhắn lịch sự giới thiệu bạn là sinh viên và đang nghiên cứu về chủ đề gì.',
+                    'Theo dõi (Follow) các tác giả có bài báo mà bạn thấy hay để cập nhật nghiên cứu mới nhất của họ.'
+                ]
+            },
+            {
+                id: 'springerlink',
+                name: 'SpringerLink',
+                category: 'specialized',
+                categoryName: 'Chuyên sâu (NXB Springer)',
+                icon: 'fa-book-journal-whills',
+                color: 'bg-blue-700',
+                link: 'https://link.springer.com/',
+                shortDesc: 'Cơ sở dữ liệu khổng lồ về Sách khoa học (eBooks) và tạp chí đa ngành.',
+                overview: 'SpringerLink là nền tảng đọc tích hợp của Springer Nature, cung cấp quyền truy cập vào hàng triệu tài liệu khoa học. Đặc biệt nổi bật với bộ sưu tập sách điện tử (eBooks), chuỗi bài giảng (Lecture Notes) và tạp chí đa dạng lĩnh vực.',
+                target: 'Sinh viên cần tìm <strong>sách giáo trình chuẩn mực (Textbooks)</strong> hoặc các bài báo thuộc lĩnh vực Công nghệ thông tin, Toán học, Y học và Khoa học Xã hội.',
+                pros: [
+                    'Kho Sách điện tử (eBooks) và Chương sách (Book chapters) khoa học lớn nhất thế giới.',
+                    'Tài liệu về Công nghệ thông tin và Khoa học máy tính (Lecture Notes in Computer Science) cực kỳ phong phú.',
+                    'Có tùy chọn lọc để chỉ hiển thị các tài liệu không khóa (Open Access).'
+                ],
+                cons: [
+                    'Giao diện tìm kiếm đôi khi hiển thị lẫn lộn giữa sách và bài báo khiến người mới hơi bối rối.',
+                    'Nhiều tài liệu đắt đỏ nếu không có tài khoản trường.'
+                ],
+                tips: [
+                    'Bỏ chọn ô <em>"Include Preview-Only content"</em> trong kết quả tìm kiếm để hệ thống chỉ hiện những tài liệu bạn có thể tải về toàn văn miễn phí.',
+                    'Tìm kiếm sách (Books) tại đây rất hữu ích để viết phần Khái niệm, Cơ sở lý thuyết của đề cương nghiên cứu.'
+                ]
+            },
+            {
+                id: 'vjol',
+                name: 'VJOL (Vietnam Journals Online)',
+                category: 'domestic',
+                categoryName: 'Trong nước (Việt Nam)',
+                icon: 'fa-star',
+                color: 'bg-red-600',
+                link: 'https://vjol.info.vn/',
+                shortDesc: 'Cơ sở dữ liệu các Tạp chí Khoa học Việt Nam trực tuyến.',
+                overview: 'VJOL (Vietnam Journals Online) là một cơ sở dữ liệu cho phép độc giả tiếp cận tri thức khoa học được xuất bản tại Việt Nam. Được quản lý bởi Bộ Khoa học và Công nghệ, VJOL tập hợp hàng chục tạp chí khoa học chuyên ngành trong nước.',
+                target: 'Sinh viên thực hiện <strong>đề tài tại thị trường Việt Nam</strong>, cần tìm các số liệu, thực trạng và nghiên cứu bằng Tiếng Việt.',
+                pros: [
+                    'Cung cấp toàn văn (Full-text PDF) MIỄN PHÍ cho hầu hết các bài báo.',
+                    'Nguồn tài liệu Tiếng Việt uy tín nhất, được công nhận tính điểm công trình.',
+                    'Dữ liệu rất sát với thực tiễn, bối cảnh kinh tế - xã hội tại Việt Nam.',
+                    'Dễ hiểu cho người mới bắt đầu, rào cản ngôn ngữ thấp.'
+                ],
+                cons: [
+                    'Giao diện website khá cũ và chức năng tìm kiếm (Search) chưa được tối ưu tốt.',
+                    'Tốc độ cập nhật bài viết mới của một số tạp chí trên hệ thống này còn chậm.',
+                    'Độ sâu về mặt lý thuyết học thuật quốc tế không cao bằng các nguồn nước ngoài.'
+                ],
+                tips: [
+                    'Thay vì dùng thanh tìm kiếm mặc định, hãy dùng cú pháp Google Search: <code>site:vjol.info.vn "từ khóa của bạn"</code> để tìm chính xác hơn.',
+                    'Sử dụng VJOL để viết phần "Thực trạng nghiên cứu trong nước" trong Đề cương nghiên cứu.'
+                ]
+            }
+        ];
+
+        // UI Elements
+        const grid = document.getElementById('databasesGrid');
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const currentCategoryTitle = document.getElementById('currentCategoryTitle');
+        const searchInput = document.getElementById('searchInput');
+
+        // Modal Elements
+        const modal = document.getElementById('dbModal');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const overlay = document.getElementById('modalOverlay');
+        
+        // Render Cards Function
+        function renderCards(data) {
+            grid.innerHTML = '';
+            
+            if(data.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-slate-500">
+                    <i class="fa-solid fa-folder-open text-4xl mb-3 text-slate-300"></i>
+                    <p>Không tìm thấy cơ sở dữ liệu phù hợp.</p>
+                </div>`;
+                return;
+            }
+
+            data.forEach(db => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full';
+                card.innerHTML = `
+                    <div class="p-6 flex-grow flex flex-col">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="${db.color} w-14 h-14 rounded-2xl flex items-center justify-center text-white text-2xl shadow-sm">
+                                <i class="fa-solid ${db.icon}"></i>
+                            </div>
+                            <span class="text-xs font-semibold px-3 py-1 bg-slate-100 text-slate-600 rounded-full">${db.categoryName}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-2">${db.name}</h3>
+                        <p class="text-slate-600 text-sm mb-4 flex-grow">${db.shortDesc}</p>
+                        
+                        <div class="mt-auto border-t border-slate-100 pt-4">
+                            <button onclick="openModal('${db.id}')" class="w-full py-2.5 text-center text-primary font-medium border border-primary/20 rounded-lg hover:bg-primary hover:text-white transition-colors">
+                                Xem phân tích chi tiết
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize grid
+        renderCards(databases);
+
+        // Filter Logic
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                // Update UI active state
+                categoryBtns.forEach(b => {
+                    b.classList.remove('bg-blue-50', 'text-primary', 'font-medium', 'active');
+                    b.classList.add('text-slate-600');
+                    b.querySelector('span:last-child').classList.replace('bg-blue-100', 'bg-slate-100');
+                    b.querySelector('span:last-child').classList.replace('text-primary', 'text-slate-500');
+                });
+                const currentBtn = e.currentTarget;
+                currentBtn.classList.add('bg-blue-50', 'text-primary', 'font-medium', 'active');
+                currentBtn.classList.remove('text-slate-600');
+                currentBtn.querySelector('span:last-child').classList.replace('bg-slate-100', 'bg-blue-100');
+                currentBtn.querySelector('span:last-child').classList.replace('text-slate-500', 'text-primary');
+
+                // Filter Data
+                const category = currentBtn.dataset.category;
+                currentCategoryTitle.innerText = currentBtn.querySelector('span:first-child').innerText.trim();
+                
+                let filteredData = databases;
+                if (category !== 'all') {
+                    filteredData = databases.filter(db => db.category === category);
+                }
+                
+                // Keep search input value if exists
+                const searchTerm = searchInput.value.toLowerCase();
+                if(searchTerm) {
+                    filteredData = filteredData.filter(db => db.name.toLowerCase().includes(searchTerm) || db.shortDesc.toLowerCase().includes(searchTerm));
+                }
+                
+                renderCards(filteredData);
+            });
+        });
+
+        // Search Logic
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const activeCategoryBtn = document.querySelector('.category-btn.active');
+            const category = activeCategoryBtn ? activeCategoryBtn.dataset.category : 'all';
+            
+            let filteredData = databases;
+            
+            if (category !== 'all') {
+                filteredData = filteredData.filter(db => db.category === category);
+            }
+            
+            if(searchTerm) {
+                filteredData = filteredData.filter(db => 
+                    db.name.toLowerCase().includes(searchTerm) || 
+                    db.shortDesc.toLowerCase().includes(searchTerm)
+                );
+            }
+            renderCards(filteredData);
+        });
+
+        // Modal Logic
+        function openModal(id) {
+            const db = databases.find(d => d.id === id);
+            if(!db) return;
+
+            // Populate Data
+            document.getElementById('modalTitle').innerText = db.name;
+            document.getElementById('modalCategory').innerText = db.categoryName;
+            document.getElementById('modalIcon').className = `fa-solid ${db.icon}`;
+            document.getElementById('modalIconBg').className = `w-12 h-12 rounded-xl flex items-center justify-center text-2xl text-white shadow-sm ${db.color}`;
+            
+            document.getElementById('modalOverview').innerText = db.overview;
+            document.getElementById('modalTarget').innerHTML = db.target;
+            
+            // Lists
+            document.getElementById('modalTips').innerHTML = db.tips.map(tip => `
+                <li class="flex items-start text-sm text-slate-700">
+                    <i class="fa-solid fa-angle-right text-secondary mt-1 mr-2"></i>
+                    <span>${tip}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalPros').innerHTML = db.pros.map(pro => `
+                <li class="flex items-start">
+                    <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2"></i>
+                    <span>${pro}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalCons').innerHTML = db.cons.map(con => `
+                <li class="flex items-start">
+                    <i class="fa-solid fa-minus text-rose-400 mt-1 mr-2"></i>
+                    <span>${con}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalLink').href = db.link;
+
+            // Show Modal
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent background scroll
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal);
+
+    </script>
+</body>
+</html>
